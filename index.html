@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPulse - Fitness Tracker Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-900">
+
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-100 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static">
+      <div class="p-6">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-[#6E44FF] flex items-center justify-center text-white shadow-md shadow-purple-200">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-slate-900">FitPulse</span>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-slate-600">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Overview Menu -->
+        <div class="mb-8">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-3 mb-3">Overview</p>
+          <nav class="space-y-1" id="nav-menu">
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-[#6E44FF] text-white shadow-md shadow-purple-200/80 transition-all">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Dashboard</span>
+            </button>
+            <button onclick="switchTab('workouts')" data-tab="workouts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+              <i data-lucide="dumbbell" class="w-4 h-4"></i>
+              <span>Workouts</span>
+            </button>
+            <button onclick="switchTab('nutrition')" data-tab="nutrition" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+              <i data-lucide="apple" class="w-4 h-4"></i>
+              <span>Nutrition</span>
+            </button>
+            <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+              <span>Progress</span>
+            </button>
+            <button onclick="switchTab('community')" data-tab="community" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Community</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Buddies List -->
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-3 mb-3">Buddies</p>
+          <div class="space-y-3 px-2">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="showToast('Sent a workout wave to Ali!')">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Ali" class="w-9 h-9 rounded-full object-cover">
+                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-800 group-hover:text-[#6E44FF] transition-colors">Alex Johnson</p>
+                <p class="text-[11px] text-slate-400">Gym Partner</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="showToast('Sent a workout wave to Sarah Miller!')">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Sarah Miller" class="w-9 h-9 rounded-full object-cover">
+                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-800 group-hover:text-[#6E44FF] transition-colors">Sarah Miller</p>
+                <p class="text-[11px] text-slate-400">Running Buddy</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="showToast('Sent a workout wave to Mike Chen!')">
+              <div class="relative">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Mike Chen" class="w-9 h-9 rounded-full object-cover">
+                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-slate-300 border-2 border-white rounded-full"></span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-800 group-hover:text-[#6E44FF] transition-colors">Mike Chen</p>
+                <p class="text-[11px] text-slate-400">Buddy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings & Logout -->
+      <div class="p-6 border-t border-slate-100">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-3 mb-2">Settings</p>
+        <div class="space-y-1">
+          <button onclick="showToast('Settings panel opened')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Setting</span>
+          </button>
+          <button onclick="showToast('Logged out successfully')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-rose-500 hover:bg-rose-50 transition-all">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="px-6 lg:px-8 py-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-600">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="search-input"
+              oninput="filterWorkouts()"
+              placeholder="Search your workout..."
+              class="w-full bg-white pl-11 pr-4 py-2.5 rounded-full text-sm text-slate-700 placeholder-slate-400 border border-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#6E44FF]/30 transition-all"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('No new messages')" class="w-10 h-10 rounded-full bg-white border border-slate-100 shadow-sm flex items-center justify-center text-slate-600 hover:text-[#6E44FF] transition-colors relative">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showToast('You hit 95% of your daily step goal!')" class="w-10 h-10 rounded-full bg-white border border-slate-100 shadow-sm flex items-center justify-center text-slate-600 hover:text-[#6E44FF] transition-colors relative">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3 pl-2">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Jason Ranti" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+            <span class="hidden sm:block text-sm font-semibold text-slate-800">Jason Ranti</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <main id="view-dashboard" class="px-6 lg:px-8 pb-10 space-y-7">
+        <!-- Hero Banner -->
+        <section class="relative rounded-3xl overflow-hidden shadow-lg shadow-purple-900/10 min-h-[200px] flex items-center">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80"
+            alt="Gym Barbell"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 hero-gradient"></div>
+
+          <div class="relative z-10 p-7 sm:p-9 max-w-lg text-white">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-purple-200 mb-2">Your Fitness Journey</p>
+            <h1 class="text-2xl sm:text-3xl font-bold leading-snug mb-6">
+              Transform Your Body with Professional Training
+            </h1>
+            <button onclick="openWorkoutModal('Full Body Strength Routine', 'Marcus Lee', 'STRENGTH')" class="inline-flex items-center gap-3 bg-white text-slate-900 font-semibold text-xs sm:text-sm pl-5 pr-2 py-2 rounded-full shadow-md hover:scale-105 active:scale-95 transition-transform">
+              <span>Start Workout</span>
+              <span class="w-7 h-7 rounded-full bg-[#6E44FF] text-white flex items-center justify-center">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Stats Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Calories Burn -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100/80 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center">
+                <i data-lucide="flame" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400 mb-0.5">Calories Burn</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="stat-calories" class="text-xl font-bold text-slate-900">1130 cal</span>
+                  <span class="text-[11px] font-semibold text-emerald-500">+12%</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="logQuickStat('calories')" title="Log +100 cal" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Daily Steps -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100/80 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-purple-50 text-[#6E44FF] flex items-center justify-center">
+                <i data-lucide="footprints" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400 mb-0.5">Daily Steps</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="stat-steps" class="text-xl font-bold text-slate-900">9530</span>
+                  <span class="text-[11px] font-semibold text-slate-400">/ 10k</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="logQuickStat('steps')" title="Log +500 steps" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-purple-50 text-slate-400 hover:text-[#6E44FF] flex items-center justify-center transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Heart Rate -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100/80 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center">
+                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400 mb-0.5">Heart rate</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="stat-bpm" class="text-xl font-bold text-slate-900">72 bpm</span>
+                  <span class="text-[11px] font-semibold text-emerald-500">Normal</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="measureHeartRate()" title="Measure BPM" class="w-8 h-8 rounded-full bg-slate-50 hover:bg-amber-50 text-slate-400 hover:text-amber-500 flex items-center justify-center transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Workout Categories -->
+        <section>
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <h2 class="text-lg font-bold text-slate-900">Workout Categories</h2>
+            <div class="flex items-center gap-2">
+              <button onclick="filterByCategory('ALL')" class="category-pill active px-3 py-1 rounded-full text-xs font-semibold bg-[#6E44FF] text-white transition-colors">All</button>
+              <button onclick="filterByCategory('YOGA')" class="category-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-colors">Yoga</button>
+              <button onclick="filterByCategory('CARDIO')" class="category-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-colors">Cardio</button>
+              <button onclick="filterByCategory('STRENGTH')" class="category-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 transition-colors">Strength</button>
+            </div>
+          </div>
+
+          <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: Yoga -->
+            <div data-category="YOGA" data-title="Morning Yoga Flow for Flexibility and Mindfulness" class="workout-card bg-white rounded-3xl p-4 shadow-sm border border-slate-100/80 hover:shadow-md transition-all group">
+              <div class="relative rounded-2xl overflow-hidden h-44 mb-4">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80" alt="Morning Yoga Flow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <button onclick="toggleLike(this)" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-400 hover:text-rose-500 transition-colors shadow-sm">
+                  <i data-lucide="heart" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-600 mb-2.5">
+                YOGA
+              </span>
+              <h3 onclick="openWorkoutModal('Morning Yoga Flow for Flexibility and Mindfulness', 'Atmam', 'YOGA')" class="font-bold text-sm text-slate-900 leading-snug mb-4 cursor-pointer hover:text-[#6E44FF] transition-colors">
+                Morning Yoga Flow for Flexibility and Mindfulness
+              </h3>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-50">
+                <div class="flex items-center gap-2.5">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Emma Wilson" class="w-7 h-7 rounded-full object-cover">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-800">Atmam</p>
+                    <p class="text-[10px] text-slate-400">Yoga Instructor</p>
+                  </div>
+                </div>
+                <button onclick="openWorkoutModal('Morning Yoga Flow for Flexibility and Mindfulness', 'Atmam', 'YOGA')" class="text-xs font-semibold text-[#6E44FF] hover:underline">Start</button>
+              </div>
+            </div>
+
+            <!-- Card 2: Cardio -->
+            <div data-category="CARDIO" data-title="High Intensity Cardio Blast for Fat Burning" class="workout-card bg-white rounded-3xl p-4 shadow-sm border border-slate-100/80 hover:shadow-md transition-all group">
+              <div class="relative rounded-2xl overflow-hidden h-44 mb-4">
+                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=700&q=80" alt="High Intensity Cardio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <button onclick="toggleLike(this)" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-slate-400 hover:text-rose-500 transition-colors shadow-sm">
+                  <i data-lucide="heart" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase bg-rose-50 text-rose-500 mb-2.5">
+                CARDIO
+              </span>
+              <h3 onclick="openWorkoutModal('High Intensity Cardio Blast for Fat Burning', 'Sarah khan', 'CARDIO')" class="font-bold text-sm text-slate-900 leading-snug mb-4 cursor-pointer hover:text-[#6E44FF] transition-colors">
+                High Intensity Cardio Blast for Fat Burning
+              </h3>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-50">
+                <div class="flex items-center gap-2.5">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Sarah Khan" class="w-7 h-7 rounded-full object-cover">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-800">Sarah Khan</p>
+                    <p class="text-[10px] text-slate-400">Trainer</p>
+                  </div>
+                </div>
+                <button onclick="openWorkoutModal('High Intensity Cardio Blast for Fat Burning', 'Sarah khan', 'CARDIO')" class="text-xs font-semibold text-[#6E44FF] hover:underline">Start</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Strength -->
+            <div data-category="STRENGTH" data-title="Upper Body Strength Training for Muscle Growth" class="workout-card bg-white rounded-3xl p-4 shadow-sm border border-slate-100/80 hover:shadow-md transition-all group">
+              <div class="relative rounded
